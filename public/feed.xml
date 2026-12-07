@@ -5,8 +5,16 @@
     <link>https://jesuspavonabian.es/</link>
     <description>La tecnología debe estar al servicio de las personas.</description>
     <language>es-es</language>
-    <lastBuildDate>Wed, 21 Oct 2026 18:02:10 &#43;0200</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 19:16:41 &#43;0100</lastBuildDate>
     <atom:link href="https://jesuspavonabian.es/feed.xml" rel="self" type="application/rss+xml"/>
+    
+    <item>
+      <title>Call Blocker: No más llamadas comerciales</title>
+      <link>https://jesuspavonabian.es/post/no-mas-llamadas-comerciales/</link>
+      <pubDate>Mon, 07 Dec 2026 19:16:41 &#43;0100</pubDate>
+      <guid>https://jesuspavonabian.es/post/no-mas-llamadas-comerciales/</guid>
+      <description>Me he hartado de las llamadas para vender cosas. En iPhone no se pueden bloquear bien todavía, pero en Android sí.</description>
+    </item>
     
     <item>
       <title>Traducción: Deja de hacer lectores de pantalla con vibecoding</title>
@@ -189,16 +197,6 @@ No os voy a contar nada que no haya escrito él en el artículo, os recomiendo e
       <guid>https://jesuspavonabian.es/post/cafe-recalentado/</guid>
       <description>El café debe ser caliente, amargo, fuerte y escaso.
 Nunca he entendido a la gente que recalienta el café. No hay una cosa más mala que un café recalentado: sabe a lo que era, pero ya no es; sabe a caos en el paladar, a autoengaño con regusto a muerte y destrucción. Si recalientas el café estás insistiendo en mantener vivo algo que debe morir. Y, a ser posible, sin sufrimiento.</description>
-    </item>
-    
-    <item>
-      <title>Accesibilidad sin garantía</title>
-      <link>https://jesuspavonabian.es/post/accesibilidad-sin-garantia/</link>
-      <pubDate>Sun, 26 Oct 2025 12:09:01 &#43;0100</pubDate>
-      <guid>https://jesuspavonabian.es/post/accesibilidad-sin-garantia/</guid>
-      <description>Esta vez vengo a quejarme. Porque estoy harto de ser un ciudadano de segunda.
-Videojuegos Últimamente se ha puesto de moda hacer Mods para videojuegos. Gente con tiempo libre y con ganas de que podamos jugar han hecho modificaciones a algunos juegos. Esto nos permite jugar&amp;hellip; con cuidado. Citaré alguno de los más conocidos.
-Hearthstone es uno de los más famosos. Las modificaciones para jugar con lector de pantalla son libres y el código es auditable y mejorable.</description>
     </item>
     
   </channel>
