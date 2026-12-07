@@ -18,3 +18,5 @@ Recomiendo trastear la pestaña ajustes pues puedes configurarle un par de cosas
 Una vez configurada la aplicación solo queda irse a Ajustes → Aplicaciones → Aplicaciones predeterminadas → App de identificación de llamadas y spam y elejir Call Blocker.
 
 Y ya está. Simple y sencillo. A partir de ahora, cuando un número comercial te llame se rechazará solo y podrás vivir más tranquilo.
+
+para los que lo necesitéis, aquí está el enlace a [FDroid](https://f-droid.org/packages/com.callblocker/). en esa misma página podeis descargar a mano el APK si lo necesitais, pues la aplicación no está en google play.
