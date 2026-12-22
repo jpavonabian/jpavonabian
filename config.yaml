@@ -5,7 +5,8 @@ title: El Blog de un informático que sueña con mejorar el mundo
 theme: indiepaper
 enableRobotsTXT: true
 
-paginate: 12
+pagination:
+  pagerSize: 12
 
 params:
   description: La tecnología debe estar al servicio de las personas.
