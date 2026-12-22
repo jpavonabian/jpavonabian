@@ -173,7 +173,7 @@ Así que he decidido dos cosas. Sacarlos de las BigTech y ordenarlos.">
 <p>Un consejo antes de importar: revisa el informe buscando grupos de tres o más tarjetas fusionadas, o con nombres que no tengan nada que ver. Un teléfono fijo compartido o un correo de familia pueden juntar a personas distintas. En mi caso estaba todo bien.</p>
 <details>
 <summary>Ver el script completo</summary>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#6272a4">#!/usr/bin/env python3</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#6272a4">#!/usr/bin/env python3</span>
 </span></span><span style="display:flex;"><span><span style="color:#f1fa8c">&#34;&#34;&#34;
 </span></span></span><span style="display:flex;"><span><span style="color:#f1fa8c">Fusiona varios ficheros vCard (.vcf) en uno solo, quitando duplicados.
 </span></span></span><span style="display:flex;"><span><span style="color:#f1fa8c">
@@ -239,38 +239,38 @@ Así que he decidido dos cosas. Sacarlos de las BigTech y ordenarlos.">
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#ff79c6">class</span> <span style="color:#50fa7b">Propiedad</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> __init__(self, linea):
-</span></span><span style="display:flex;"><span>        cabecera, self<span style="color:#ff79c6">.</span>valor <span style="color:#ff79c6">=</span> partir(linea)
-</span></span><span style="display:flex;"><span>        nombre_completo, _, self<span style="color:#ff79c6">.</span>parametros <span style="color:#ff79c6">=</span> cabecera<span style="color:#ff79c6">.</span>partition(<span style="color:#f1fa8c">&#34;;&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">__init__</span>(<span style="font-style:italic">self</span>, linea):
+</span></span><span style="display:flex;"><span>        cabecera, <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>valor <span style="color:#ff79c6">=</span> partir(linea)
+</span></span><span style="display:flex;"><span>        nombre_completo, _, <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>parametros <span style="color:#ff79c6">=</span> cabecera<span style="color:#ff79c6">.</span>partition(<span style="color:#f1fa8c">&#34;;&#34;</span>)
 </span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">if</span> <span style="color:#f1fa8c">&#34;.&#34;</span> <span style="color:#ff79c6">in</span> nombre_completo:
-</span></span><span style="display:flex;"><span>            self<span style="color:#ff79c6">.</span>grupo, _, nombre <span style="color:#ff79c6">=</span> nombre_completo<span style="color:#ff79c6">.</span>partition(<span style="color:#f1fa8c">&#34;.&#34;</span>)
+</span></span><span style="display:flex;"><span>            <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>grupo, _, nombre <span style="color:#ff79c6">=</span> nombre_completo<span style="color:#ff79c6">.</span>partition(<span style="color:#f1fa8c">&#34;.&#34;</span>)
 </span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">else</span>:
-</span></span><span style="display:flex;"><span>            self<span style="color:#ff79c6">.</span>grupo, nombre <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">None</span>, nombre_completo
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff79c6">.</span>nombre <span style="color:#ff79c6">=</span> nombre<span style="color:#ff79c6">.</span>upper()
+</span></span><span style="display:flex;"><span>            <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>grupo, nombre <span style="color:#ff79c6">=</span> <span style="color:#ff79c6">None</span>, nombre_completo
+</span></span><span style="display:flex;"><span>        <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>nombre <span style="color:#ff79c6">=</span> nombre<span style="color:#ff79c6">.</span>upper()
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">linea</span>(self, grupo<span style="color:#ff79c6">=</span><span style="color:#ff79c6">None</span>):
-</span></span><span style="display:flex;"><span>        cabecera <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">f</span><span style="color:#f1fa8c">&#34;</span><span style="color:#f1fa8c">{</span>grupo<span style="color:#f1fa8c">}</span><span style="color:#f1fa8c">.</span><span style="color:#f1fa8c">{</span>self<span style="color:#ff79c6">.</span>nombre<span style="color:#f1fa8c">}</span><span style="color:#f1fa8c">&#34;</span> <span style="color:#ff79c6">if</span> grupo <span style="color:#ff79c6">else</span> self<span style="color:#ff79c6">.</span>nombre
-</span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">if</span> self<span style="color:#ff79c6">.</span>parametros:
-</span></span><span style="display:flex;"><span>            cabecera <span style="color:#ff79c6">+=</span> <span style="color:#f1fa8c">&#34;;&#34;</span> <span style="color:#ff79c6">+</span> self<span style="color:#ff79c6">.</span>parametros
-</span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">return</span> <span style="color:#f1fa8c">f</span><span style="color:#f1fa8c">&#34;</span><span style="color:#f1fa8c">{</span>cabecera<span style="color:#f1fa8c">}</span><span style="color:#f1fa8c">:</span><span style="color:#f1fa8c">{</span>self<span style="color:#ff79c6">.</span>valor<span style="color:#f1fa8c">}</span><span style="color:#f1fa8c">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">linea</span>(<span style="font-style:italic">self</span>, grupo<span style="color:#ff79c6">=</span><span style="color:#ff79c6">None</span>):
+</span></span><span style="display:flex;"><span>        cabecera <span style="color:#ff79c6">=</span> <span style="color:#f1fa8c">f</span><span style="color:#f1fa8c">&#34;</span><span style="color:#f1fa8c">{</span>grupo<span style="color:#f1fa8c">}</span><span style="color:#f1fa8c">.</span><span style="color:#f1fa8c">{</span><span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>nombre<span style="color:#f1fa8c">}</span><span style="color:#f1fa8c">&#34;</span> <span style="color:#ff79c6">if</span> grupo <span style="color:#ff79c6">else</span> <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>nombre
+</span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">if</span> <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>parametros:
+</span></span><span style="display:flex;"><span>            cabecera <span style="color:#ff79c6">+=</span> <span style="color:#f1fa8c">&#34;;&#34;</span> <span style="color:#ff79c6">+</span> <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>parametros
+</span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">return</span> <span style="color:#f1fa8c">f</span><span style="color:#f1fa8c">&#34;</span><span style="color:#f1fa8c">{</span>cabecera<span style="color:#f1fa8c">}</span><span style="color:#f1fa8c">:</span><span style="color:#f1fa8c">{</span><span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>valor<span style="color:#f1fa8c">}</span><span style="color:#f1fa8c">&#34;</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#ff79c6">class</span> <span style="color:#50fa7b">Tarjeta</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> __init__(self, propiedades, origen):
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff79c6">.</span>props <span style="color:#ff79c6">=</span> propiedades
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff79c6">.</span>origen <span style="color:#ff79c6">=</span> origen
+</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">__init__</span>(<span style="font-style:italic">self</span>, propiedades, origen):
+</span></span><span style="display:flex;"><span>        <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>props <span style="color:#ff79c6">=</span> propiedades
+</span></span><span style="display:flex;"><span>        <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>origen <span style="color:#ff79c6">=</span> origen
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">primera</span>(self, nombre):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">for</span> p <span style="color:#ff79c6">in</span> self<span style="color:#ff79c6">.</span>props:
+</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">primera</span>(<span style="font-style:italic">self</span>, nombre):
+</span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">for</span> p <span style="color:#ff79c6">in</span> <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>props:
 </span></span><span style="display:flex;"><span>            <span style="color:#ff79c6">if</span> p<span style="color:#ff79c6">.</span>nombre <span style="color:#ff79c6">==</span> nombre:
 </span></span><span style="display:flex;"><span>                <span style="color:#ff79c6">return</span> p
 </span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">return</span> <span style="color:#ff79c6">None</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">nombre_visible</span>(self):
-</span></span><span style="display:flex;"><span>        fn <span style="color:#ff79c6">=</span> self<span style="color:#ff79c6">.</span>primera(<span style="color:#f1fa8c">&#34;FN&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">nombre_visible</span>(<span style="font-style:italic">self</span>):
+</span></span><span style="display:flex;"><span>        fn <span style="color:#ff79c6">=</span> <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>primera(<span style="color:#f1fa8c">&#34;FN&#34;</span>)
 </span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">if</span> fn <span style="color:#ff79c6">and</span> fn<span style="color:#ff79c6">.</span>valor<span style="color:#ff79c6">.</span>strip():
 </span></span><span style="display:flex;"><span>            <span style="color:#ff79c6">return</span> desescapar(fn<span style="color:#ff79c6">.</span>valor)<span style="color:#ff79c6">.</span>strip()
-</span></span><span style="display:flex;"><span>        n <span style="color:#ff79c6">=</span> self<span style="color:#ff79c6">.</span>primera(<span style="color:#f1fa8c">&#34;N&#34;</span>)
+</span></span><span style="display:flex;"><span>        n <span style="color:#ff79c6">=</span> <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>primera(<span style="color:#f1fa8c">&#34;N&#34;</span>)
 </span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">if</span> n:
 </span></span><span style="display:flex;"><span>            partes <span style="color:#ff79c6">=</span> [desescapar(x)<span style="color:#ff79c6">.</span>strip() <span style="color:#ff79c6">for</span> x <span style="color:#ff79c6">in</span> n<span style="color:#ff79c6">.</span>valor<span style="color:#ff79c6">.</span>split(<span style="color:#f1fa8c">&#34;;&#34;</span>)]
 </span></span><span style="display:flex;"><span>            <span style="color:#6272a4"># N = apellidos;nombre;segundos nombres;prefijo;sufijo</span>
@@ -280,12 +280,12 @@ Así que he decidido dos cosas. Sacarlos de las BigTech y ordenarlos.">
 </span></span><span style="display:flex;"><span>                <span style="color:#ff79c6">return</span> texto
 </span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">return</span> <span style="color:#f1fa8c">&#34;&#34;</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">telefonos</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">return</span> {t <span style="color:#ff79c6">for</span> p <span style="color:#ff79c6">in</span> self<span style="color:#ff79c6">.</span>props <span style="color:#ff79c6">if</span> p<span style="color:#ff79c6">.</span>nombre <span style="color:#ff79c6">==</span> <span style="color:#f1fa8c">&#34;TEL&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">telefonos</span>(<span style="font-style:italic">self</span>):
+</span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">return</span> {t <span style="color:#ff79c6">for</span> p <span style="color:#ff79c6">in</span> <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>props <span style="color:#ff79c6">if</span> p<span style="color:#ff79c6">.</span>nombre <span style="color:#ff79c6">==</span> <span style="color:#f1fa8c">&#34;TEL&#34;</span>
 </span></span><span style="display:flex;"><span>                <span style="color:#ff79c6">for</span> t <span style="color:#ff79c6">in</span> [normalizar_telefono(p<span style="color:#ff79c6">.</span>valor)] <span style="color:#ff79c6">if</span> t}
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">correos</span>(self):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">return</span> {normalizar_correo(p<span style="color:#ff79c6">.</span>valor) <span style="color:#ff79c6">for</span> p <span style="color:#ff79c6">in</span> self<span style="color:#ff79c6">.</span>props
+</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">correos</span>(<span style="font-style:italic">self</span>):
+</span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">return</span> {normalizar_correo(p<span style="color:#ff79c6">.</span>valor) <span style="color:#ff79c6">for</span> p <span style="color:#ff79c6">in</span> <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>props
 </span></span><span style="display:flex;"><span>                <span style="color:#ff79c6">if</span> p<span style="color:#ff79c6">.</span>nombre <span style="color:#ff79c6">==</span> <span style="color:#f1fa8c">&#34;EMAIL&#34;</span> <span style="color:#ff79c6">and</span> p<span style="color:#ff79c6">.</span>valor<span style="color:#ff79c6">.</span>strip()}
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
@@ -340,19 +340,19 @@ Así que he decidido dos cosas. Sacarlos de las BigTech y ordenarlos.">
 </span></span><span style="display:flex;"><span><span style="color:#6272a4"># ---------- Agrupación (union-find) ----------</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#ff79c6">class</span> <span style="color:#50fa7b">Conjuntos</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> __init__(self, n):
-</span></span><span style="display:flex;"><span>        self<span style="color:#ff79c6">.</span>padre <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">list</span>(<span style="color:#8be9fd;font-style:italic">range</span>(n))
+</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">__init__</span>(<span style="font-style:italic">self</span>, n):
+</span></span><span style="display:flex;"><span>        <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>padre <span style="color:#ff79c6">=</span> <span style="color:#8be9fd;font-style:italic">list</span>(<span style="color:#8be9fd;font-style:italic">range</span>(n))
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">raiz</span>(self, x):
-</span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">while</span> self<span style="color:#ff79c6">.</span>padre[x] <span style="color:#ff79c6">!=</span> x:
-</span></span><span style="display:flex;"><span>            self<span style="color:#ff79c6">.</span>padre[x] <span style="color:#ff79c6">=</span> self<span style="color:#ff79c6">.</span>padre[self<span style="color:#ff79c6">.</span>padre[x]]
-</span></span><span style="display:flex;"><span>            x <span style="color:#ff79c6">=</span> self<span style="color:#ff79c6">.</span>padre[x]
+</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">raiz</span>(<span style="font-style:italic">self</span>, x):
+</span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">while</span> <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>padre[x] <span style="color:#ff79c6">!=</span> x:
+</span></span><span style="display:flex;"><span>            <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>padre[x] <span style="color:#ff79c6">=</span> <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>padre[<span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>padre[x]]
+</span></span><span style="display:flex;"><span>            x <span style="color:#ff79c6">=</span> <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>padre[x]
 </span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">return</span> x
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">unir</span>(self, a, b):
-</span></span><span style="display:flex;"><span>        ra, rb <span style="color:#ff79c6">=</span> self<span style="color:#ff79c6">.</span>raiz(a), self<span style="color:#ff79c6">.</span>raiz(b)
+</span></span><span style="display:flex;"><span>    <span style="color:#ff79c6">def</span> <span style="color:#50fa7b">unir</span>(<span style="font-style:italic">self</span>, a, b):
+</span></span><span style="display:flex;"><span>        ra, rb <span style="color:#ff79c6">=</span> <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>raiz(a), <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>raiz(b)
 </span></span><span style="display:flex;"><span>        <span style="color:#ff79c6">if</span> ra <span style="color:#ff79c6">!=</span> rb:
-</span></span><span style="display:flex;"><span>            self<span style="color:#ff79c6">.</span>padre[rb] <span style="color:#ff79c6">=</span> ra
+</span></span><span style="display:flex;"><span>            <span style="font-style:italic">self</span><span style="color:#ff79c6">.</span>padre[rb] <span style="color:#ff79c6">=</span> ra
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#ff79c6">def</span> <span style="color:#50fa7b">agrupar</span>(tarjetas, fusionar_nombres):
@@ -546,7 +546,7 @@ Así que he decidido dos cosas. Sacarlos de las BigTech y ordenarlos.">
 </span></span><span style="display:flex;"><span>    <span style="color:#8be9fd;font-style:italic">print</span>(<span style="color:#f1fa8c">f</span><span style="color:#f1fa8c">&#34;Informe: </span><span style="color:#f1fa8c">{</span>ruta_informe<span style="color:#f1fa8c">}</span><span style="color:#f1fa8c">&#34;</span>)
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff79c6">if</span> __name__ <span style="color:#ff79c6">==</span> <span style="color:#f1fa8c">&#34;__main__&#34;</span>:
+</span></span><span style="display:flex;"><span><span style="color:#ff79c6">if</span> <span style="color:#8be9fd;font-style:italic">__name__</span> <span style="color:#ff79c6">==</span> <span style="color:#f1fa8c">&#34;__main__&#34;</span>:
 </span></span><span style="display:flex;"><span>    main()
 </span></span></code></pre></div></details>
 <h2 id="paso-3-importar-en-mailboxorg">Paso 3: importar en Mailbox.org</h2>
