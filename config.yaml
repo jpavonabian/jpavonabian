@@ -1,8 +1,7 @@
 baseURL: https://jesuspavonabian.es
-languageCode: es-es
+locale: es-es
 defaultContentLanguage: es
 title: El Blog de un informático que sueña con mejorar el mundo
-theme: indiepaper
 enableRobotsTXT: true
 
 pagination:
@@ -53,11 +52,11 @@ module:
           target: layouts
         - source: static
           target: static
-          excludeFiles:
-            - indiepaper-theme.zip
-            - lighthouse.jpg
-            - screenshot.jpg
-            - author-photo.svg
+          files:
+            - "! indiepaper-theme.zip"
+            - "! lighthouse.jpg"
+            - "! screenshot.jpg"
+            - "! author-photo.svg"
 
 outputs:
   home: [HTML, RSS, JSON]
