@@ -5,8 +5,16 @@
     <link>https://jesuspavonabian.es/</link>
     <description>La tecnología debe estar al servicio de las personas.</description>
     <language>es-es</language>
-    <lastBuildDate>Mon, 07 Dec 2026 19:16:41 &#43;0100</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:53:48 &#43;0100</lastBuildDate>
     <atom:link href="https://jesuspavonabian.es/feed.xml" rel="self" type="application/rss+xml"/>
+    
+    <item>
+      <title>niri-accessible: un escritorio accesible para NixOS (que no es para todo el mundo)</title>
+      <link>https://jesuspavonabian.es/post/niri-accessible/</link>
+      <pubDate>Wed, 23 Dec 2026 10:53:48 &#43;0100</pubDate>
+      <guid>https://jesuspavonabian.es/post/niri-accessible/</guid>
+      <description>He publicado niri-accessible, una configuración de NixOS que convierte Niri en un escritorio usable con Orca y deja hablar a las consolas de texto con Espeakup.</description>
+    </item>
     
     <item>
       <title>Call Blocker: No más llamadas comerciales</title>
@@ -199,16 +207,6 @@
 &lt;p&gt;Hace mucho tiempo que buscaba una app para tomar notas. Pero a todas les encontraba un pero. La que me gustaba en un sistema no me gustaba en otro por H o por B.&lt;/p&gt;
 &lt;p&gt;Desde que Eric me descubrió &lt;a href=&#34;https://joplinapp.org/&#34;&gt;Joplin&lt;/a&gt; me ha cambiado la vida. Incluso he desplegado un servidor de notas propio.&lt;/p&gt;
 &lt;p&gt;No os voy a contar nada que no haya escrito él en el artículo, os recomiendo echarle un ojo.&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>Café Recalentado, o un recordatorio para mi mismo</title>
-      <link>https://jesuspavonabian.es/post/cafe-recalentado/</link>
-      <pubDate>Fri, 07 Nov 2025 16:52:24 &#43;0100</pubDate>
-      <guid>https://jesuspavonabian.es/post/cafe-recalentado/</guid>
-      <description>&lt;p&gt;El café debe ser caliente, amargo, fuerte y escaso.&lt;/p&gt;
-&lt;p&gt;Nunca he entendido a la gente que recalienta el café. No hay una cosa más mala que un café recalentado: sabe a lo que era, pero ya no es; sabe a caos en el paladar, a autoengaño con regusto a muerte y destrucción.
-Si recalientas el café estás insistiendo en mantener vivo algo que debe morir. Y, a ser posible, sin sufrimiento. Para el consumidor, claro.&lt;/p&gt;</description>
     </item>
     
   </channel>

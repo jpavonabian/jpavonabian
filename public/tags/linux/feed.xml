@@ -14,9 +14,16 @@
 		
 		
 		
-			<lastBuildDate>Mon, 19 Jul 2021 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Wed, 23 Dec 2026 10:53:48 +0100</lastBuildDate>
 		
 			<atom:link href="https://jesuspavonabian.es/tags/linux/feed.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>niri-accessible: un escritorio accesible para NixOS (que no es para todo el mundo)</title>
+				<link>https://jesuspavonabian.es/post/niri-accessible/</link>
+				<pubDate>Wed, 23 Dec 2026 10:53:48 +0100</pubDate><author>correo@jesuspavonabian.es (Jesús Pavón Abián)</author>
+				<guid>https://jesuspavonabian.es/post/niri-accessible/</guid>
+				<description>He publicado niri-accessible, una configuración de NixOS que convierte Niri en un escritorio usable con Orca y deja hablar a las consolas de texto con Espeakup.</description>
+			</item>
 			<item>
 				<title>Conocer los procesos que más memoria RAM ocupan en un VPS</title>
 				<link>https://jesuspavonabian.es/post/conocer-los-procesos-que-mas-memoria-ram-ocupan-en-un-vps/</link>
